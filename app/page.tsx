@@ -1,30 +1,32 @@
 import Link from "next/link";
 import { ThresholdPlot } from "@/components/threshold-plot";
+import { RevealText } from "@/components/reveal-text";
+import { SelectedWork, type SelectedProject } from "@/components/selected-work";
 
-const selected = [
+const selected: SelectedProject[] = [
   {
     title: "Credit Card Fraud Detection",
     summary:
       "Trained XGBoost and Random Forest classifiers on 100K+ transactions, rebalanced with SMOTE and reduced with PCA.",
-    metric: "96.78%",
-    metricLabel: "accuracy, XGBoost",
     href: "/projects/credit-card-fraud-detection",
+    image: "/credit_card.jpg",
+    metric: { value: 96.78, decimals: 2, suffix: "%", label: "accuracy, XGBoost" },
   },
   {
     title: "UrbanFlow",
     summary:
       "YOLOv11 vehicle detection deployed on AWS Lambda, S3 and DynamoDB to drive traffic signals from live road use.",
-    metric: "94.6%",
-    metricLabel: "mAP@50",
     href: "/projects/urbanflow-traffic-management",
+    image: "/traffic.png",
+    metric: { value: 94.6, decimals: 1, suffix: "%", label: "mAP@50" },
   },
   {
     title: "Role Radar",
     summary:
-      "Flask app that finds professionals with 10+ years in a domain, ranked by a custom NLP confidence score over GitHub, Serper and Gemini data.",
-    metric: "< 20 s",
-    metricLabel: "per search",
+      "Searches public LinkedIn and GitHub profiles for people with ten or more years in a field, then ranks them from 0 to 100 by how closely they match.",
     href: "/projects/role-radar",
+    image: "/roleradar.png",
+    metric: { value: 10, suffix: "+ years", label: "required for every result" },
   },
 ];
 
@@ -34,7 +36,7 @@ export default function Home() {
       <section className="grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 pt-12 sm:pt-20 pb-20 items-center">
         <div>
           <h1 className="text-[clamp(2.25rem,9vw,4.5rem)] lg:text-[clamp(2.75rem,4.6vw,4.5rem)] leading-[1.02] font-bold tracking-[-0.015em]">
-            I build machine-learning models and the apps that put them to use.
+            <RevealText text="I build machine-learning models and the apps that put them to use." />
           </h1>
           <p className="mt-7 max-w-[34rem] font-serif text-xl leading-[1.6] text-muted-foreground">
             I'm Tejeswar Naidu S, a B.Tech student in computer science at
@@ -87,50 +89,7 @@ export default function Home() {
             All projects
           </Link>
         </div>
-        <ul>
-          {selected.map((p) => (
-            <li key={p.title} className="border-b border-border">
-              <Link
-                href={p.href}
-                className="group grid sm:grid-cols-[1fr_auto] gap-x-10 gap-y-3 py-8 hover:bg-secondary/60 -mx-3 px-3"
-              >
-                <div>
-                  <h3 className="text-3xl font-semibold tracking-tight group-hover:text-primary">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 font-serif text-lg leading-[1.6] text-muted-foreground max-w-[40rem]">
-                    {p.summary}
-                  </p>
-                </div>
-                <div className="sm:text-right sm:self-center">
-                  <div className="text-3xl font-semibold tabular-nums">
-                    {p.metric}
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    {p.metricLabel}
-                  </div>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="pt-24 grid md:grid-cols-[1fr_2fr] gap-6">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          Open to opportunities
-        </h2>
-        <p className="font-serif text-xl leading-[1.6] max-w-[36rem]">
-          I'm looking for data science and machine learning work where models
-          ship into real products. Email me at{" "}
-          <a
-            href="mailto:tejeswarnaidu9@gmail.com"
-            className="underline underline-offset-4 decoration-2 decoration-primary"
-          >
-            tejeswarnaidu9@gmail.com
-          </a>
-          .
-        </p>
+        <SelectedWork items={selected} />
       </section>
     </>
   );

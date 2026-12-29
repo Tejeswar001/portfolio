@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, Newsreader } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
+import { SiteFooter } from "@/components/site-footer";
 import { themes } from "@/lib/themes";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -31,6 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
+        id="top"
         className={`${display.variable} ${text.variable} font-sans antialiased`}
       >
         <ThemeProvider
@@ -44,17 +46,7 @@ export default function RootLayout({
           <main className="mx-auto max-w-6xl px-5 sm:px-8 pb-24">
             {children}
           </main>
-          <footer className="mx-auto max-w-6xl px-5 sm:px-8 pb-10 text-sm text-muted-foreground">
-            <div className="border-t border-border pt-6 flex flex-wrap justify-between gap-2">
-              <span>Tejeswar Naidu S</span>
-              <a
-                href="mailto:tejeswarnaidu9@gmail.com"
-                className="hover:text-foreground underline underline-offset-4"
-              >
-                tejeswarnaidu9@gmail.com
-              </a>
-            </div>
-          </footer>
+          <SiteFooter />
         </ThemeProvider>
         <Analytics />
       </body>
