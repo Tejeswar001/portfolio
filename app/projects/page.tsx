@@ -72,13 +72,13 @@ const projects = [
     id: 7,
     title: "Role Radar: Find Domain Experts",
     description:
-      "A Flask-based web tool that identifies professionals with 10+ years of experience in a specific domain using GitHub and web search data. Combines Serper API, GitHub API, and Gemini API to extract, analyze, and rank profiles using a custom NLP-based confidence scoring algorithm. Delivers accurate results in under 20 seconds — no dummy profiles, only real experts.",
+      "A Flask web app that finds people with ten or more years of experience in a field from public LinkedIn and GitHub profiles, scores each match from 0 to 100 using keyword matches and a Gemini relevance rating, and lets anyone hide themselves from results.",
     image: "roleradar.png?height=200&width=300",
-    tech: ["Flask", "GitHub API", "Serper API", "Gemini API", "Python", "NLP"],
+    tech: ["Python", "Flask", "Serper API", "GitHub API", "Gemini API", "GSAP"],
     category: "AI/NLP",
     date: "2025-05",
-    github: "https://github.com/Tejeswar001/RoleRadar", // update if needed
-    demo: "https://roleradar-01.onrender.com/", // Add if hosted (e.g., Render, Vercel, etc.)
+    github: "https://github.com/Tejeswar001/RoleRadar",
+    demo: "https://roleradar-01.onrender.com/",
     slug: "role-radar",
   },
 
