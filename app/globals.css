@@ -330,7 +330,7 @@
 }
 
 /* Responsive: headings never overflow, big screens scale up, touch targets stay usable. */
-h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
+h1, h2, h3 { overflow-wrap: break-word; }
 img { max-width: 100%; }
 @media (min-width: 1800px) { html { font-size: 112.5%; } }
 @media (min-width: 2400px) { html { font-size: 137.5%; } }
@@ -344,4 +344,81 @@ img { max-width: 100%; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   main { padding-bottom: 3rem; }
+}
+
+@layer base {
+  [data-theme="signal"] {
+    --background: 20 14% 4%;
+    --foreground: 60 5% 96%;
+    --card: 24 10% 10%;
+    --card-foreground: 60 5% 96%;
+    --popover: 24 10% 10%;
+    --popover-foreground: 60 5% 96%;
+    --primary: 201 100% 80%;
+    --primary-foreground: 20 14% 4%;
+    --secondary: 24 10% 10%;
+    --secondary-foreground: 60 5% 96%;
+    --muted: 24 10% 10%;
+    --muted-foreground: 24 5% 64%;
+    --accent: 24 10% 10%;
+    --accent-foreground: 60 5% 96%;
+    --destructive: 14 100% 54%;
+    --destructive-foreground: 20 14% 4%;
+    --border: 33 7% 25%;
+    --input: 33 7% 25%;
+    --ring: 201 100% 80%;
+    --flag: 14 100% 54%;
+    --radius: 0.25rem;
+    color-scheme: dark;
+  }
+  [data-theme="highlighter"] {
+    --background: 0 0% 4%;
+    --foreground: 30 5% 93%;
+    --card: 0 0% 9%;
+    --card-foreground: 30 5% 93%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 30 5% 93%;
+    --primary: 57 100% 69%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 9%;
+    --secondary-foreground: 30 5% 93%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 0 0% 62%;
+    --accent: 0 0% 9%;
+    --accent-foreground: 30 5% 93%;
+    --destructive: 12 100% 67%;
+    --destructive-foreground: 0 0% 0%;
+    --border: 0 0% 23%;
+    --input: 0 0% 23%;
+    --ring: 57 100% 69%;
+    --flag: 12 100% 67%;
+    --radius: 0.25rem;
+    color-scheme: dark;
+  }
+}
+
+/* Load moment: headline words rise out of a mask. */
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.reveal-word {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: word-up 760ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes word-up {
+  to { transform: translateY(0); }
+}
+.page-in { animation: page-in 240ms ease-out both; }
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-word { animation: none; transform: none; }
+  .page-in { animation: none; }
 }

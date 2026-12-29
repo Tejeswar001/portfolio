@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss"
 
 const config: Config = {
-  darkMode: ["selector", ':is([data-theme="dark"], [data-theme="ocean-depths"], [data-theme="tech-innovation"], [data-theme="midnight-galaxy"])'],
+  darkMode: ["selector", ':is([data-theme="dark"], [data-theme="ocean-depths"], [data-theme="tech-innovation"], [data-theme="midnight-galaxy"], [data-theme="signal"], [data-theme="highlighter"])'],
   content: [
     "./pages/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",

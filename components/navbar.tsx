@@ -1,9 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
-import { useTheme } from "next-themes";
-import { themes } from "@/lib/themes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ThemePicker } from "@/components/theme-picker";
 
 const navItems = [
   { name: "Projects", href: "/projects" },
@@ -12,10 +10,7 @@ const navItems = [
 ];
 
 export function Navbar() {
-  const { theme, setTheme } = useTheme();
   const pathname = usePathname();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
 
   return (
     <header className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -44,23 +39,7 @@ export function Navbar() {
               </Link>
             );
           })}
-          <div>
-            <label htmlFor="theme" className="sr-only">
-              Theme
-            </label>
-            <select
-              id="theme"
-              value={mounted ? theme : "light"}
-              onChange={(e) => setTheme(e.target.value)}
-              className="bg-transparent border border-border rounded-sm py-1 pl-2 pr-1 text-sm text-foreground max-w-[9.5rem] cursor-pointer"
-            >
-              {themes.map((t) => (
-                <option key={t.id} value={t.id} className="bg-background text-foreground">
-                  {t.label}
-                </option>
-              ))}
-            </select>
-          </div>
+          <ThemePicker />
         </div>
       </nav>
     </header>
